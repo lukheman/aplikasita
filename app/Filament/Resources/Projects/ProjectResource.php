@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Projects;
 
 use Filament\Actions\Action;
+use Filament\Actions\ViewAction;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -82,23 +83,27 @@ class ProjectResource extends Resource
                 TextColumn::make('title')
                     ->label('Judul Proyek')
                     ->searchable()
+                    ->limit(30)
+->tooltip(function ($record) {
+        return $record->title;     // hover di kolom bakal muncul judul lengkap
+    })
                     ->sortable(),
                 TextColumn::make('customer.name')
                     ->label('Pelanggan')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('base_price')
-                    ->label('Harga Awal')
-                    ->money('IDR', true)
-                    ->sortable(),
+                // TextColumn::make('base_price')
+                //     ->label('Harga Awal')
+                //     ->money('IDR', true)
+                //     ->sortable(),
                 TextColumn::make('price')
                     ->label('Harga Total')
                     ->money('IDR', true)
                     ->sortable(),
-                TextColumn::make('total_paid')
-                    ->label('Total Dibayar')
-                    ->money('IDR', true)
-                    ->sortable(),
+                // TextColumn::make('total_paid')
+                //     ->label('Total Dibayar')
+                //     ->money('IDR', true)
+                //     ->sortable(),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -112,11 +117,12 @@ class ProjectResource extends Resource
                 SelectFilter::make('status')
                     ->label('Status')
                     ->options(ProjectStatus::options()),
-                SelectFilter::make('payment_status')
-                    ->label('Status Pembayaran')
-                    ->options(PaymentStatus::options()),
+                // SelectFilter::make('payment_status')
+                //     ->label('Status Pembayaran')
+                //     ->options(PaymentStatus::options()),
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),
                 Action::make('Cetak Nota')
